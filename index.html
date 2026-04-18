@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LBRCE Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="login-page">
+        <div class="login-box">
+            <div class="college-header">
+                <h2>LBRCE Login</h2>
+                <p>Enter your details to access the portal</p>
+            </div>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Full Name" required>
+                <select id="branch" required>
+                    <option value="" disabled selected>Select Branch</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="MECH">MECH</option>
+                </select>
+                <select id="semester" required>
+                    <option value="" disabled selected>Select Semester</option>
+                    <option value="Sem 1">Sem 1</option>
+                    <option value="Sem 2">Sem 2</option>
+                    <option value="Sem 3">Sem 3</option>
+                    <option value="Sem 4">Sem 4</option>
+                    <option value="Sem 5">Sem 5</option>
+                    <option value="Sem 6">Sem 6</option>
+                    <option value="Sem 7">Sem 7</option>
+                    <option value="Sem 8">Sem 8</option>
+                </select>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </section>
+
+    <main id="main-website" style="display: none;">
+        <nav class="navbar">
+            <div class="logo-container">
+                <div class="logo-circle-mask">
+                    <img src="logo.png" alt="LBRCE Logo" class="college-logo">
+                </div>
+                <span class="logo-text">LBRCE</span>
+            </div>
+
+            <div class="welcome-container">
+                Welcome <span id="welcome-name"></span>
+            </div>
+
+            <div class="nav-right">
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="white-board">
+            <div id="home-view" class="center-content">
+                <h1 class="centered-college-name">LAKKIREDDY BALI REDDY COLLEGE OF ENGINEERING</h1>
+                <div class="middle-buttons">
+                    <button class="action-btn faculty-btn" onclick="toggleView('faculty')">View Faculty</button>
+                    <button class="action-btn course-btn" onclick="toggleView('course')">View Courses</button>
+                </div>
+            </div>
+
+            <div id="faculty-view" class="view-section" style="display: none;">
+                <button class="absolute-back-btn" onclick="showHome()">← Back</button>
+                <h2 class="view-title" align="center">Department Faculty</h2>
+                <div id="faculty-container"></div>
+            </div>
+
+            <div id="course-view" class="view-section" style="display: none;">
+                <button class="absolute-back-btn" onclick="showHome()">← Back</button>
+                <h2 class="view-title" align="center">Course Curriculum</h2>
+                <div id="course-image-container" class="course-display"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
